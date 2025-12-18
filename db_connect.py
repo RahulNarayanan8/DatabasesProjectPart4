@@ -60,6 +60,10 @@ def execute_db_operations():
     power_used = 0.45*predicted_runtime
 
 
+    if predicted_cost > 500:
+        print("Anomalistic price of $" + str(predicted_cost) + " . Exercise caution before launching such expensive runs in future.")
+
+
     conn = psycopg2.connect(**DB_CONFIG)
     cur = conn.cursor()
 
