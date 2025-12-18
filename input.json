@@ -1,0 +1,15 @@
+{
+  "starter_ssn": "123456789",
+  "run_location": "cluster",
+  "cluster_id": "504",
+  "contract_id": "",
+  "cpu_usage": "99.97",
+  "gpu_wrk_util": "35",
+  "avg_mem": "",
+  "max_mem": "",
+  "gpu_wrk_mem": "",
+  "read": "",
+  "read_count": "",
+  "write": "",
+  "write_count": ""
+}

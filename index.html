@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Launch Compute Job</h2>
+
+<input id="starter_ssn" placeholder="Starter SSN"><br>
+<select id="location">
+  <option value="cluster">Cluster</option>
+  <option value="cloud">Cloud</option>
+</select><br>
+<input id="cluster_id" placeholder="Cluster ID"><br>
+<input id="contract_id" placeholder="Contract ID"><br><br>
+
+<h3>Job Metrics</h3>
+<input id="cpu_usage" placeholder="CPU Usage"><br>
+<input id="gpu_wrk_util" placeholder="GPU Util"><br>
+<input id="avg_mem" placeholder="Avg Mem"><br>
+<input id="max_mem" placeholder="Max Mem"><br>
+<input id="avg_gpu_wrk_mem" placeholder="Avg GPU Mem"><br>
+<input id="max_gpu_wrk_mem" placeholder="Max GPU Mem"><br>
+<input id="read" placeholder="Read"><br>
+<input id="read_count" placeholder="Read Count"><br>
+<input id="write" placeholder="Write"><br>
+<input id="write_count" placeholder="Write Count"><br><br>
+
+<button onclick="submitData()">Submit</button>
+
+<script>
+function submitData() {
+  const data = {
+    starter_ssn: document.getElementById("starter_ssn").value,
+    run_location: document.getElementById("location").value,
+    cluster_id: document.getElementById("cluster_id").value,
+    contract_id: document.getElementById("contract_id").value,
+    cpu_usage: document.getElementById("cpu_usage").value,
+    gpu_wrk_util: document.getElementById("gpu_wrk_util").value,
+    avg_mem: document.getElementById("avg_mem").value,
+    max_mem: document.getElementById("max_mem").value,
+    gpu_wrk_mem: document.getElementById("avg_gpu_wrk_mem").value,
+    read: document.getElementById("read").value,
+    read_count: document.getElementById("read_count").value,
+    write: document.getElementById("write").value,
+    write_count: document.getElementById("write_count").value
+  };
+
+  fetch("http://localhost:8000/write", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(data)
+  });
+}
+</script>
+</body>
+</html>
